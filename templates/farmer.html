@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmer Panel | AgriPrice</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <span class="brand">AgriPrice Portal</span>
+        <div class="nav-links">
+            <span class="user-pill">Farmer: {{ user_name }}</span>
+            <a href="/logout" class="logout-btn">Logout</a>
+        </div>
+    </nav>
+
+    <header>
+        <h1>Farmer Dashboard</h1>
+        <p>Check Current Mandi Rates & List Your Harvest</p>
+    </header>
+
+    <main>
+        <section class="card">
+            <h2>Reference Mandi Rates</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Crop</th>
+                        <th>Mandi Location</th>
+                        <th>Rate (₹ / kg)</th>
+                    </tr>
+                </thead>
+                <tbody id="price-table-body">
+                    <tr><td colspan="3">Loading prices...</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="card">
+            <h2>List New Produce</h2>
+            <form id="product-form">
+                <input type="text" id="farmer_name" value="{{ user_name }}" placeholder="Farmer Name" required>
+                <input type="text" id="contact_phone" placeholder="Mobile Number (for buyers to contact)" required>
+                <input type="text" id="crop_name" placeholder="Crop Name (e.g., Organic Kesar Mango)" required>
+                <input type="number" id="quantity_kg" placeholder="Available Quantity (kg)" required>
+                <input type="number" id="expected_price" placeholder="Your Selling Price (₹ / kg)" required>
+                <select id="organic_status">
+                    <option value="Certified Organic">Certified Organic (NPOP / PGS)</option>
+                    <option value="Chemical-Free">Chemical-Free (Natural Farming)</option>
+                    <option value="Conventional">Conventional</option>
+                </select>
+                <input type="text" id="certificate_id" placeholder="Organic Certificate ID (Required for Verified Badge)">
+                <button type="submit">Publish Listing</button>
+            </form>
+        </section>
+
+        <section class="card">
+            <h2>Active Farmer Listings (Manage Stock)</h2>
+            <div id="farmer-product-list">Loading your listings...</div>
+        </section>
+    </main>
+
+    <script src="/static/js/script.js"></script>
+</body>
+</html>

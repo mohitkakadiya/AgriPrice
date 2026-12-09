@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel | AgriPrice</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <span class="brand">AgriPrice Portal</span>
+        <div class="nav-links">
+            <span class="user-pill">Admin: {{ user_name }}</span>
+            <a href="/logout" class="logout-btn">Logout</a>
+        </div>
+    </nav>
+
+    <header>
+        <h1>Admin Control Panel</h1>
+        <p>Manage Users, Verify Organic Certificates & Update Daily Mandi Rates</p>
+    </header>
+
+    <main style="max-width: 1100px;">
+        <!-- REGISTERED FARMERS & CUSTOMERS DIRECTORY -->
+        <section class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                <h2 style="margin: 0;">Registered Farmers & Customers</h2>
+                <select id="user-role-filter" onchange="filterUsers()" style="width: auto;">
+                    <option value="all">Show All Accounts</option>
+                    <option value="farmer">Farmers Only</option>
+                    <option value="customer">Customers Only</option>
+                </select>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Role</th>
+                            <th>Mobile No</th>
+                            <th>Email</th>
+                            <th>Address</th>
+                            <th>City / State</th>
+                            <th>Country / Pin</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-users-table">
+                        <tr><td colspan="8">Loading users...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ORGANIC VERIFICATION -->
+        <section class="card">
+            <h2>Verify Farmer Organic Claims</h2>
+            <div id="admin-product-list">Loading submissions...</div>
+        </section>
+
+        <!-- MANDI RATES -->
+        <section class="card">
+            <h2>Add Daily Mandi Price</h2>
+            <form id="price-form">
+                <input type="text" id="mandi_crop" placeholder="Crop Name (e.g., Potato)" required>
+                <input type="text" id="mandi_location" placeholder="Mandi Location (e.g., Rajkot APMC)" required>
+                <input type="number" id="mandi_price" placeholder="Price (₹ / kg)" required>
+                <button type="submit">Add Mandi Rate</button>
+            </form>
+
+            <h3 style="margin-top: 20px;">Current Mandi Rates</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Crop</th>
+                        <th>Mandi</th>
+                        <th>Price</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="admin-price-table"></tbody>
+            </table>
+        </section>
+    </main>
+
+    <script src="/static/js/script.js"></script>
+</body>
+</html>

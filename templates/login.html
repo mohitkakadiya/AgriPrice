@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login & Register | AgriPrice</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <header>
+        <h1>AgriPrice & Organic Portal</h1>
+        <p>Sign in or create an account to access Customer, Farmer, or Admin panels</p>
+    </header>
+
+    <main style="max-width: 540px;">
+        <section class="card">
+            <div class="auth-tabs">
+                <button type="button" id="tab-login" class="tab-btn active" onclick="showTab('login')">Login</button>
+                <button type="button" id="tab-register" class="tab-btn" onclick="showTab('register')">Create Account</button>
+            </div>
+
+            {% if error %}
+                <div class="alert alert-error">{{ error }}</div>
+            {% endif %}
+            {% if success %}
+                <div class="alert alert-success">{{ success }}</div>
+            {% endif %}
+
+            <!-- LOGIN FORM -->
+            <form id="login-form" action="/login" method="POST">
+                <input type="email" name="email" placeholder="Email Address *" required>
+                <input type="password" name="password" placeholder="Password *" required>
+                <button type="submit">Sign In</button>
+            </form>
+
+
+            <!-- REGISTER FORM (ALL FIELDS MANDATORY) -->
+            <form id="register-form" action="/register" method="POST" style="display: none;">
+                <p style="font-size: 13px; color: #c62828; margin: 0;">
+                    * All fields below are mandatory for Customers and Farmers.
+                </p>
+
+                <select name="role" required>
+                    <option value="">-- Select Account Role * --</option>
+                    <option value="customer" {% if form_data and form_data.role == 'customer' %}selected{% endif %}>
+                        Register as Customer (Buy Produce)
+                    </option>
+                    <option value="farmer" {% if form_data and form_data.role == 'farmer' %}selected{% endif %}>
+                        Register as Farmer (Sell Produce)
+                    </option>
+                </select>
+
+                <input type="text" name="full_name" pattern=".*\S.*"
+                       value="{{ form_data.full_name if form_data else '' }}"
+                       placeholder="Full Name *" required>
+
+                <div class="form-row">
+                    <input type="email" name="email"
+                           value="{{ form_data.email if form_data else '' }}"
+                           placeholder="Email Address *" required>
+                    <input type="tel" name="mobile_no" pattern="[0-9]{10}" maxlength="10"
+                           title="Enter a valid 10-digit mobile number"
+                           value="{{ form_data.mobile_no if form_data else '' }}"
+                           placeholder="10-Digit Mobile No *" required>
+                </div>
+
+                <input type="password" name="password" minlength="6"
+                       placeholder="Create Password (min 6 chars) *" required>
+
+                <input type="text" name="address" pattern=".*\S.*"
+                       value="{{ form_data.address if form_data else '' }}"
+                       placeholder="Full Street / Village / Farm Address *" required>
+
+                <div class="form-row">
+                    <input type="text" name="city" pattern=".*\S.*"
+                           value="{{ form_data.city if form_data else '' }}"
+                           placeholder="City / Taluka *" required>
+                    <input type="text" name="state" pattern=".*\S.*"
+                           value="{{ form_data.state if form_data else '' }}"
+                           placeholder="State (e.g., Gujarat) *" required>
+                </div>
+
+                <div class="form-row">
+                    <input type="text" name="country" pattern=".*\S.*"
+                           value="{{ form_data.country if form_data else 'India' }}"
+                           placeholder="Country *" required>
+                    <input type="text" name="pincode" pattern="[0-9]{6}" maxlength="6"
+                           title="Enter a valid 6-digit Pincode"
+                           value="{{ form_data.pincode if form_data else '' }}"
+                           placeholder="6-Digit Pincode *" required>
+                </div>
+
+                <button type="submit">Create Account</button>
+            </form>
+        </section>
+    </main>
+
+    <script>
+        function showTab(tab) {
+            document.getElementById("login-form").style.display = tab === "login" ? "grid" : "none";
+            document.getElementById("register-form").style.display = tab === "register" ? "grid" : "none";
+            document.getElementById("tab-login").classList.toggle("active", tab === "login");
+            document.getElementById("tab-register").classList.toggle("active", tab === "register");
+        }
+
+        // Automatically keep the Register tab open if a registration validation error occurred
+        const initialTab = "{{ active_tab or 'login' }}";
+        showTab(initialTab);
+    </script>
+</body>
+</html>

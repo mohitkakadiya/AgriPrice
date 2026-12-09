@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Market | AgriPrice</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <span class="brand">AgriPrice Portal</span>
+        <div class="nav-links">
+            <span class="user-pill">Customer: {{ user_name }}</span>
+            <a href="/logout" class="logout-btn">Logout</a>
+        </div>
+    </nav>
+
+    <header>
+        <h1>Customer Marketplace</h1>
+        <p>Compare Live Mandi Rates & Buy Direct From Verified Farmers</p>
+    </header>
+
+    <main>
+        <section class="card">
+            <h2>Live Running Mandi Prices</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Crop</th>
+                        <th>Mandi Location</th>
+                        <th>Rate (₹ / kg)</th>
+                    </tr>
+                </thead>
+                <tbody id="price-table-body">
+                    <tr><td colspan="3">Loading prices...</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="card">
+            <h2>Direct Farm Produce</h2>
+            <div id="customer-product-list">Loading produce...</div>
+        </section>
+    </main>
+
+    <script src="/static/js/script.js"></script>
+</body>
+</html>

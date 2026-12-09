@@ -3,3 +3,7 @@ venv/
 __pycache__/
 *.pyc
 avast! sandbox/
+
+
+
+###for output write in treminal this python backend/app.py###

@@ -3,33 +3,74 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Panel | AgriPrice</title>
+    <title>Admin Control Center | AgriPrice</title>
     <link rel="stylesheet" href="/static/css/style.css">
 </head>
 <body>
     <nav class="navbar">
-        <span class="brand">AgriPrice Portal</span>
+        <span class="brand"><span class="brand-icon">🛡️</span> AgriPrice Admin</span>
         <div class="nav-links">
             <span class="user-pill">Admin: {{ user_name }}</span>
             <a href="/logout" class="logout-btn">Logout</a>
         </div>
     </nav>
 
-    <header>
-        <h1>Admin Control Panel</h1>
-        <p>Manage Users, Verify Organic Certificates & Update Daily Mandi Rates</p>
+    <header class="hero-banner" style="background-image: url('https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=1600&q=80');">
+        <div class="hero-content">
+            <span class="hero-tag">Platform Governance</span>
+            <h1>Admin Control & Verification Center</h1>
+            <p>Audit registered farmers and customers, approve organic produce claims, and publish official daily mandi prices.</p>
+        </div>
     </header>
 
-    <main style="max-width: 1100px;">
+    <main>
+        <!-- ADMIN KPI STATS -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">👨‍🌾</div>
+                <div>
+                    <div class="stat-value" id="stat-admin-farmers">0</div>
+                    <div class="stat-label">Registered Farmers</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🛒</div>
+                <div>
+                    <div class="stat-value" id="stat-admin-customers">0</div>
+                    <div class="stat-label">Registered Customers</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">⏳</div>
+                <div>
+                    <div class="stat-value" id="stat-admin-pending">0</div>
+                    <div class="stat-label">Pending Organic Reviews</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📊</div>
+                <div>
+                    <div class="stat-value" id="stat-admin-mandi">0</div>
+                    <div class="stat-label">Active Mandi Rates</div>
+                </div>
+            </div>
+        </div>
+
         <!-- REGISTERED FARMERS & CUSTOMERS DIRECTORY -->
         <section class="card">
-            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
-                <h2 style="margin: 0;">Registered Farmers & Customers</h2>
-                <select id="user-role-filter" onchange="filterUsers()" style="width: auto;">
-                    <option value="all">Show All Accounts</option>
-                    <option value="farmer">Farmers Only</option>
-                    <option value="customer">Customers Only</option>
-                </select>
+            <div class="section-header">
+                <div>
+                    <h2>Registered Farmers & Customers</h2>
+                    <p class="section-subtitle">Complete verified directory of platform accounts</p>
+                </div>
+                <div class="filter-bar">
+                    <input type="text" id="user-search" placeholder="Search name, city, or phone..." oninput="filterUsers()">
+                    <select id="user-role-filter" onchange="filterUsers()">
+                        <option value="all">Show All Accounts</option>
+                        <option value="farmer">Farmers Only</option>
+                        <option value="customer">Customers Only</option>
+                    </select>
+                </div>
             </div>
 
             <div class="table-wrapper">
@@ -55,32 +96,47 @@
 
         <!-- ORGANIC VERIFICATION -->
         <section class="card">
-            <h2>Verify Farmer Organic Claims</h2>
+            <div class="section-header">
+                <div>
+                    <h2>Verify Farmer Organic Claims</h2>
+                    <p class="section-subtitle">Inspect crop photos and certificate IDs before approving organic badges</p>
+                </div>
+            </div>
             <div id="admin-product-list">Loading submissions...</div>
         </section>
 
         <!-- MANDI RATES -->
         <section class="card">
-            <h2>Add Daily Mandi Price</h2>
+            <div class="section-header">
+                <div>
+                    <h2>Daily Mandi Price Manager</h2>
+                    <p class="section-subtitle">Publish official APMC reference rates for farmers and buyers</p>
+                </div>
+            </div>
             <form id="price-form">
-                <input type="text" id="mandi_crop" placeholder="Crop Name (e.g., Potato)" required>
-                <input type="text" id="mandi_location" placeholder="Mandi Location (e.g., Rajkot APMC)" required>
-                <input type="number" id="mandi_price" placeholder="Price (₹ / kg)" required>
-                <button type="submit">Add Mandi Rate</button>
+                <div class="form-row">
+                    <input type="text" id="mandi_crop" placeholder="Crop Name (e.g., Potato)" required>
+                    <input type="text" id="mandi_location" placeholder="Mandi Location (e.g., Rajkot APMC)" required>
+                </div>
+                <div class="form-row">
+                    <input type="number" id="mandi_price" placeholder="Price (₹ / kg)" required>
+                    <button type="submit">Add Mandi Rate</button>
+                </div>
             </form>
 
-            <h3 style="margin-top: 20px;">Current Mandi Rates</h3>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Crop</th>
-                        <th>Mandi</th>
-                        <th>Price</th>
-                        <th>Action</th>
-                    </tr>
-                </thead>
-                <tbody id="admin-price-table"></tbody>
-            </table>
+            <div class="table-wrapper" style="margin-top: 18px;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Crop</th>
+                            <th>Mandi</th>
+                            <th>Price</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-price-table"></tbody>
+                </table>
+            </div>
         </section>
     </main>
 

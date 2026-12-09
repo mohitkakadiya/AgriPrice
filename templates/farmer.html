@@ -8,56 +8,122 @@
 </head>
 <body>
     <nav class="navbar">
-        <span class="brand">AgriPrice Portal</span>
+        <span class="brand"><span class="brand-icon">🌾</span> AgriPrice Farmer</span>
         <div class="nav-links">
             <span class="user-pill">Farmer: {{ user_name }}</span>
             <a href="/logout" class="logout-btn">Logout</a>
         </div>
     </nav>
 
-    <header>
-        <h1>Farmer Dashboard</h1>
-        <p>Check Current Mandi Rates & List Your Harvest</p>
+    <header class="hero-banner" style="background-image: url('https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?auto=format&fit=crop&w=1600&q=80');">
+        <div class="hero-content">
+            <span class="hero-tag">Grower Dashboard</span>
+            <h1>Manage Your Harvest & Market Listings</h1>
+            <p>Check live APMC mandi prices, upload real photos of your crops, and submit organic certificates for verification.</p>
+        </div>
     </header>
 
     <main>
-        <section class="card">
-            <h2>Reference Mandi Rates</h2>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Crop</th>
-                        <th>Mandi Location</th>
-                        <th>Rate (₹ / kg)</th>
-                    </tr>
-                </thead>
-                <tbody id="price-table-body">
-                    <tr><td colspan="3">Loading prices...</td></tr>
-                </tbody>
-            </table>
-        </section>
+        <!-- FARMER KPI STATS -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">📦</div>
+                <div>
+                    <div class="stat-value" id="stat-farmer-listings">0</div>
+                    <div class="stat-label">Active Produce Listings</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🌿</div>
+                <div>
+                    <div class="stat-value" id="stat-farmer-organic">0</div>
+                    <div class="stat-label">Verified Organic Crops</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">⚖️</div>
+                <div>
+                    <div class="stat-value" id="stat-farmer-stock">0 kg</div>
+                    <div class="stat-label">Total Listed Stock</div>
+                </div>
+            </div>
+        </div>
 
-        <section class="card">
-            <h2>List New Produce</h2>
-            <form id="product-form">
-                <input type="text" id="farmer_name" value="{{ user_name }}" placeholder="Farmer Name" required>
-                <input type="text" id="contact_phone" placeholder="Mobile Number (for buyers to contact)" required>
-                <input type="text" id="crop_name" placeholder="Crop Name (e.g., Organic Kesar Mango)" required>
-                <input type="number" id="quantity_kg" placeholder="Available Quantity (kg)" required>
-                <input type="number" id="expected_price" placeholder="Your Selling Price (₹ / kg)" required>
-                <select id="organic_status">
-                    <option value="Certified Organic">Certified Organic (NPOP / PGS)</option>
-                    <option value="Chemical-Free">Chemical-Free (Natural Farming)</option>
-                    <option value="Conventional">Conventional</option>
-                </select>
-                <input type="text" id="certificate_id" placeholder="Organic Certificate ID (Required for Verified Badge)">
-                <button type="submit">Publish Listing</button>
-            </form>
-        </section>
+        <div class="two-col-grid">
+            <!-- PUBLISH PRODUCE FORM -->
+            <section class="card">
+                <div class="section-header">
+                    <div>
+                        <h2>Publish New Harvest Listing</h2>
+                        <p class="section-subtitle">Add a real crop photo to attract more buyers</p>
+                    </div>
+                </div>
 
+                <form id="product-form">
+                    <div class="form-row">
+                        <input type="text" id="farmer_name" value="{{ user_name }}" placeholder="Farmer Name *" required>
+                        <input type="text" id="contact_phone" value="{{ user_phone }}" placeholder="Mobile Number *" required>
+                    </div>
+
+                    <input type="text" id="crop_name" placeholder="Crop Name (e.g., Organic Tomatoes, Alphonso Mango) *" required>
+
+                    <div class="form-row">
+                        <input type="number" id="quantity_kg" placeholder="Available Quantity (kg) *" required>
+                        <input type="number" id="expected_price" placeholder="Your Price (₹ / kg) *" required>
+                    </div>
+
+                    <div class="form-row">
+                        <select id="organic_status">
+                            <option value="Conventional">Conventional Farming</option>
+                            <option value="Organic">Organic Certified</option>
+                        </select>
+                        <input type="text" id="certificate_id" placeholder="Organic Certificate ID (if Organic)">
+                    </div>
+
+                    <!-- REAL PHOTO UPLOAD OR IMAGE URL -->
+                    <div class="upload-box">
+                        <label for="product_image_file">📷 Upload Real Crop Photo (JPG / PNG) or paste URL below</label>
+                        <input type="file" id="product_image_file" accept="image/*" onchange="handleImageUpload(event)" style="width: 100%; background: #fff;">
+                        <input type="url" id="product_image_url" placeholder="Or paste an image URL (optional — auto-fills realistic crop photo if blank)" style="width: 100%; margin-top: 8px; background: #fff;" oninput="previewImageUrl(this.value)">
+                        <img id="image-preview" class="upload-preview" alt="Crop preview">
+                    </div>
+
+                    <button type="submit">Publish Produce to Market</button>
+                </form>
+            </section>
+
+            <!-- MANDI REFERENCE RATES -->
+            <section class="card">
+                <div class="section-header">
+                    <div>
+                        <h2>Live Mandi Reference Rates</h2>
+                        <p class="section-subtitle">Current daily market rates to guide your pricing</p>
+                    </div>
+                </div>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Crop</th>
+                                <th>Mandi</th>
+                                <th>Rate (₹/kg)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="price-table-body"></tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+
+        <!-- ACTIVE FARMER LISTINGS -->
         <section class="card">
-            <h2>Active Farmer Listings (Manage Stock)</h2>
-            <div id="farmer-product-list">Loading your listings...</div>
+            <div class="section-header">
+                <div>
+                    <h2>Active Marketplace Listings</h2>
+                    <p class="section-subtitle">Manage live crops visible to customers</p>
+                </div>
+            </div>
+            <div id="farmer-product-list" class="product-grid">Loading listings...</div>
         </section>
     </main>
 

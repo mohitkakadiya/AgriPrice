@@ -65,6 +65,7 @@ def login():
     session["user_id"] = user["id"]
     session["user_name"] = user["full_name"]
     session["user_phone"] = user.get("mobile_no", "")
+    session["user_city"] = f"{user.get('city', '')}, {user.get('state', '')}".strip(", ")
     session["role"] = user["role"]
 
     if user["role"] == "admin":
@@ -88,7 +89,6 @@ def register():
     }
     password = request.form.get("password", "")
 
-    # 1. Verify every single field is filled
     field_labels = {
         "role": "Account Role",
         "full_name": "Full Name",
@@ -112,7 +112,6 @@ def register():
             form_data=form_data
         )
 
-    # 2. Validate role, mobile number, pincode, and password length
     if form_data["role"] not in ["customer", "farmer"]:
         return render_template(
             "login.html",
@@ -145,7 +144,6 @@ def register():
             form_data=form_data
         )
 
-    # 3. Check duplicate email and insert user
     existing = supabase.table("users").select("id").eq("email", form_data["email"]).execute()
     if existing.data:
         return render_template(
@@ -172,6 +170,7 @@ def register():
     session["user_id"] = user["id"]
     session["user_name"] = user["full_name"]
     session["user_phone"] = user["mobile_no"]
+    session["user_city"] = f"{user['city']}, {user['state']}"
     session["role"] = user["role"]
 
     if form_data["role"] == "farmer":
@@ -303,7 +302,8 @@ def add_product():
             "expected_price": float(data["expected_price"]),
             "organic_status": organic_status,
             "certificate_id": data.get("certificate_id") or "N/A",
-            "verification_status": initial_verification
+            "verification_status": initial_verification,
+            "image_url": data.get("image_url", "").strip()
         }
         response = supabase.table("farmer_products").insert(new_item).execute()
         return jsonify(response.data), 201

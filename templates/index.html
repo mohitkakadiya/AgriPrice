@@ -8,40 +8,81 @@
 </head>
 <body>
     <nav class="navbar">
-        <span class="brand">AgriPrice Portal</span>
+        <span class="brand"><span class="brand-icon">🌱</span> AgriPrice Market</span>
         <div class="nav-links">
             <span class="user-pill">Customer: {{ user_name }}</span>
             <a href="/logout" class="logout-btn">Logout</a>
         </div>
     </nav>
 
-    <header>
-        <h1>Customer Marketplace</h1>
-        <p>Compare Live Mandi Rates & Buy Direct From Verified Farmers</p>
+    <header class="hero-banner" style="background-image: url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1600&q=80');">
+        <div class="hero-content">
+            <span class="hero-tag">Farm Fresh & Verified</span>
+            <h1>Buy Directly From Local Farmers</h1>
+            <p>Browse freshly harvested crops with transparent per-kg pricing, verified organic credentials, and live mandi benchmarks.</p>
+        </div>
     </header>
 
     <main>
+        <!-- FRESH FARM PRODUCE GRID -->
         <section class="card">
-            <h2>Live Running Mandi Prices</h2>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Crop</th>
-                        <th>Mandi Location</th>
-                        <th>Rate (₹ / kg)</th>
-                    </tr>
-                </thead>
-                <tbody id="price-table-body">
-                    <tr><td colspan="3">Loading prices...</td></tr>
-                </tbody>
-            </table>
+            <div class="section-header">
+                <div>
+                    <h2>Fresh Farm Produce Marketplace</h2>
+                    <p class="section-subtitle">Click any listing to connect directly with the grower</p>
+                </div>
+                <div class="filter-bar">
+                    <input type="text" id="market-search" placeholder="Search crop or farmer..." oninput="filterCustomerMarket()">
+                    <select id="market-filter" onchange="filterCustomerMarket()">
+                        <option value="all">All Produce</option>
+                        <option value="Verified">Verified Organic Only</option>
+                        <option value="Conventional">Conventional Only</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="customer-product-list" class="product-grid">Loading farm produce...</div>
         </section>
 
+        <!-- LIVE MANDI PRICES -->
         <section class="card">
-            <h2>Direct Farm Produce</h2>
-            <div id="customer-product-list">Loading produce...</div>
+            <div class="section-header">
+                <div>
+                    <h2>Today's Official Mandi Reference Rates</h2>
+                    <p class="section-subtitle">Compare farm-gate offers against daily APMC benchmark prices</p>
+                </div>
+            </div>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Crop</th>
+                            <th>Mandi Location</th>
+                            <th>Benchmark Price (₹ / kg)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="price-table-body"></tbody>
+                </table>
+            </div>
         </section>
     </main>
+
+    <!-- INTERACTIVE CONTACT FARMER MODAL -->
+    <div id="contact-modal" class="modal-backdrop" onclick="closeContactModal(event)">
+        <div class="modal-card" onclick="event.stopPropagation()">
+            <img id="modal-crop-img" class="modal-img" src="" alt="Crop">
+            <div class="modal-body">
+                <div id="modal-badge"></div>
+                <h3 id="modal-crop-title" style="margin: 8px 0 4px 0; font-size: 22px;"></h3>
+                <p id="modal-farmer-info" style="margin: 0; font-size: 13px; color: var(--text-muted);"></p>
+                <div class="modal-phone-box" id="modal-phone-text"></div>
+                <div style="display: flex; gap: 10px;">
+                    <a id="modal-call-link" href="#" style="flex: 1; text-align: center; text-decoration: none; background: var(--primary); color: #fff; padding: 11px; border-radius: 10px; font-weight: 700; font-size: 14px;">📞 Call Farmer</a>
+                    <button type="button" class="btn-outline" onclick="document.getElementById('contact-modal').style.display='none'">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <script src="/static/js/script.js"></script>
 </body>
